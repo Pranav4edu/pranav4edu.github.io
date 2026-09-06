@@ -190,8 +190,9 @@ export default function Home() {
                 <div className="project-detail">
                   <h4>What I’m building</h4>
                   <p>
-                    Compiler and runtime integration, an OpenCL-to-kernel
-                    execution path, and FP8/LNS kernels. Ongoing evaluation
+                    My focus is the software side: compiler and runtime
+                    integration, an OpenCL-to-kernel execution path, numerical
+                    conversion routines, and FP8/LNS kernels. Ongoing evaluation
                     compares accuracy, latency, and compute cost with Vortex’s
                     conventional floating-point path.
                   </p>
@@ -278,7 +279,7 @@ export default function Home() {
                     detection and heart-rate monitoring with timestamped
                     caregiver alerts.
                   </p>
-                  {tags(['Python', 'C++', 'INT8', 'MQTT'])}
+                  {tags(['Python', 'C++', 'INT8', 'MQTT', 'KiCad'])}
                   <div className="project-detail">
                     <h4>From sensor to alert</h4>
                     <p>
@@ -286,6 +287,12 @@ export default function Home() {
                       built kinematic fall-detection logic, and programmed an
                       ESP32-C3 to read a MAX30102 sensor. MQTT and SMTP connect
                       detected events to caregiver notifications.
+                    </p>
+                    <p>
+                      Designed an approximately 40 mm circular wearable PCB in
+                      KiCad, integrating the ESP32-C3, MAX30102, power
+                      regulation, battery interface, and I2C routing. The layout
+                      accounts for the wireless antenna keepout area.
                     </p>
                   </div>
                 </div>
@@ -334,7 +341,7 @@ export default function Home() {
                     parallelism and vector instructions to improve computation
                     throughput.
                   </p>
-                  {tags(['C / C++', 'OpenMP', 'SIMD', 'AVX-512'])}
+                  {tags(['C / C++', 'OpenMP', 'SIMD', 'AVX-512', 'VTune'])}
                   <div className="project-detail">
                     <h4>Under the hood</h4>
                     <p>
@@ -343,10 +350,162 @@ export default function Home() {
                       The multithreaded implementation achieved a measured 2.66×
                       speedup using 8 CPU threads.
                     </p>
+                    <p>
+                      Used Intel oneAPI and VTune to investigate thread scaling,
+                      cache locality, memory behavior, and performance
+                      bottlenecks.
+                    </p>
                   </div>
                 </div>
               </article>
             </div>
+            <section
+              className="additional-work"
+              aria-labelledby="additional-work-title"
+            >
+              <div className="additional-heading">
+                <p className="eyebrow">MORE TECHNICAL PROJECTS</p>
+                <h3 id="additional-work-title">
+                  From processor logic to speech signals.
+                </h3>
+              </div>
+              <article className="project-row" id="arm-processor">
+                <span className="project-number" aria-hidden="true">
+                  04
+                </span>
+                <div className="project-row-body">
+                  <p className="project-meta">PROCESSOR DESIGN · SPRING 2026</p>
+                  <h4>32-bit ARM-style processor</h4>
+                  <p>
+                    Extended a custom processor’s instruction subset in
+                    SystemVerilog, covering arithmetic, logic, load/store,
+                    branching, and subroutine calls. Built an assertion-based
+                    testbench to check register and memory values, condition
+                    flags, and control flow.
+                  </p>
+                  {tags([
+                    'SystemVerilog',
+                    'ARM-style ISA',
+                    'ALU / control',
+                    'VCD waveforms',
+                  ])}
+                </div>
+                <div className="project-evidence">
+                  <span className="eyebrow">VERIFICATION</span>
+                  <p>
+                    A 160-cycle testbench with register, memory, and flag
+                    checks.
+                  </p>
+                </div>
+              </article>
+              <article className="project-row" id="biometric-evm">
+                <span className="project-number" aria-hidden="true">
+                  05
+                </span>
+                <div className="project-row-body">
+                  <p className="project-meta">FPGA SYSTEMS · 2024</p>
+                  <h4>Biometric voting system on FPGA</h4>
+                  <p>
+                    Built a voting-system prototype on PYNQ-Z2 / Zynq-7000,
+                    integrating R307 fingerprint authentication over UART with
+                    hardware-controlled voting states. Implemented the Idle /
+                    Vote / Next / Stop state machine and verified vote capture
+                    and tabulation through simulation.
+                  </p>
+                  {tags(['Verilog', 'PYNQ-Z2', 'Vivado', 'UART', 'FSMs'])}
+                </div>
+                <div className="project-evidence">
+                  <span className="eyebrow">PUBLISHED RESEARCH</span>
+                  <p>Co-authored in IJSRET, Volume 10, Issue 4 · 2024.</p>
+                  <a
+                    href="https://ijsret.com/2024/09/13/real-time-biometrics-based-smart-evm-with-fpga-implementation/"
+                    className="text-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Read the paper <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+              <article className="project-row" id="voice-activity">
+                <span className="project-number" aria-hidden="true">
+                  06
+                </span>
+                <div className="project-row-body">
+                  <p className="project-meta">
+                    SIGNAL PROCESSING / EXPERIMENTAL ML · 2026
+                  </p>
+                  <h4>One-class voice activity detection</h4>
+                  <p>
+                    Explored speech detection as an anomaly-detection problem,
+                    training an ORVAE on speech-plus-noise Log-Mel windows.
+                    Combined reconstruction metrics with a One-Class SVM, then
+                    investigated temporal filtering and energy gating to
+                    understand the trade-off between recall and false positives.
+                  </p>
+                  {tags([
+                    'Python',
+                    'ORVAE',
+                    'One-Class SVM',
+                    'Log-Mel',
+                    'MSE / SAM / SSIM',
+                  ])}
+                </div>
+                <div className="project-evidence">
+                  <span className="eyebrow">EXPERIMENTAL EVALUATION</span>
+                  <p>
+                    7,224 test samples across 0, 5, and 10 dB SNR conditions.
+                  </p>
+                </div>
+              </article>
+            </section>
+            <section
+              className="exploration-section"
+              aria-labelledby="exploration-title"
+            >
+              <div className="additional-heading">
+                <p className="eyebrow">PRODUCT EXPLORATION</p>
+                <h3 id="exploration-title">Start with the problem.</h3>
+                <p>
+                  Customer discovery, workflow research, and early product
+                  concepts.
+                </p>
+              </div>
+              <div className="exploration-grid">
+                <article>
+                  <p className="project-meta">DISCOVERY / CONCEPT · 2026</p>
+                  <h4>AI for interior designers</h4>
+                  <p>
+                    Explored how room layouts, design constraints, and budgets
+                    could connect to 3D visualization and real product sourcing.
+                    Conversations with designers helped narrow the concept
+                    around client approvals, material fidelity, and trusted
+                    vendors.
+                  </p>
+                  {tags([
+                    'Workflow research',
+                    '3D generation',
+                    'Designer interviews',
+                  ])}
+                </article>
+                <article>
+                  <p className="project-meta">DISCOVERY / CONCEPT · 2026</p>
+                  <h4>ScrapOS</h4>
+                  <p>
+                    Investigated the trust problem in incoming scrap-metal
+                    grading through industry conversations. Explored AI-assisted
+                    quality assessment and a structured “scrap passport,” with
+                    validation criteria for data access, disputed loads, and
+                    real transactions.
+                  </p>
+                  {tags([
+                    'Customer discovery',
+                    'Material grading',
+                    'Product definition',
+                  ])}
+                </article>
+              </div>
+            </section>
             <div className="work-footer">
               <span>More of my code lives on GitHub.</span>
               <a
@@ -507,6 +666,8 @@ export default function Home() {
                 <p>
                   C · C++ · Python · Bash
                   <br />
+                  SystemVerilog · Verilog
+                  <br />
                   Linux · Multithreading · Interrupts
                   <br />
                   Low-level I/O · Async design
@@ -527,6 +688,8 @@ export default function Home() {
                 <p>
                   STM32 · ESP32 · Raspberry Pi 5<br />
                   ARM Cortex-A72 · Xilinx Zynq
+                  <br />
+                  PYNQ-Z2 · Vivado · KiCad
                   <br />
                   TI CC1352P · MSP432
                 </p>

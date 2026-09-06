@@ -675,6 +675,127 @@ h2 > span {
   font-size: 2rem;
   margin-top: 23px;
 }
+.additional-work {
+  padding-top: 64px;
+}
+.additional-heading {
+  margin-bottom: 28px;
+}
+.additional-heading > .eyebrow {
+  color: #657651;
+  margin-bottom: 12px;
+}
+.additional-heading h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+.additional-heading > p:not(.eyebrow) {
+  margin-top: 12px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #5d6853;
+}
+.project-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) minmax(170px, 220px);
+  gap: 30px;
+  padding: 32px 0;
+  border-top: 1px solid #ced7c3;
+}
+.project-number {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.875rem;
+  color: #748364;
+  padding-top: 2px;
+}
+.project-row-body h4,
+.exploration-grid h4 {
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  margin: 12px 0;
+}
+.project-row-body > p:not(.project-meta),
+.exploration-grid article > p:not(.project-meta) {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #5d6853;
+}
+.project-evidence {
+  align-self: start;
+  border-left: 2px solid #b6c69a;
+  padding: 0 0 0 20px;
+}
+.project-evidence .eyebrow {
+  color: #556b3e;
+}
+.project-evidence p {
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: #5d6853;
+  margin-top: 10px;
+}
+.project-evidence .text-link {
+  color: #3f601e;
+  margin-top: 14px;
+}
+.project-evidence .text-link:hover {
+  color: #23380f;
+  text-decoration: underline;
+}
+.exploration-section {
+  padding-top: 36px;
+  margin-top: 20px;
+  border-top: 1px solid #ced7c3;
+}
+.exploration-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.exploration-grid article {
+  background: #e6ebdf;
+  border: 1px solid #d3dcc7;
+  border-radius: 4px;
+  padding: 27px;
+}
+.project-detail p + p {
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  .project-row {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .project-evidence {
+    grid-column: 2;
+  }
+  .exploration-grid {
+    grid-template-columns: 1fr;
+  }
+  .additional-work {
+    padding-top: 44px;
+  }
+}
+@media (max-width: 480px) {
+  .project-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .project-number {
+    display: none;
+  }
+  .project-evidence {
+    grid-column: 1;
+    margin-top: 10px;
+  }
+  .exploration-grid article {
+    padding: 22px;
+  }
+}
 .work-footer {
   display: flex;
   justify-content: space-between;
