@@ -1,0 +1,590 @@
+import {
+  ArrowDown,
+  ArrowDownRight,
+  ArrowUpRight,
+  ArrowRight,
+  Download,
+  CodeXml as Github,
+  ExternalLink as Linkedin,
+  Mail,
+  MapPin,
+  Cpu,
+  Layers,
+  Radio,
+} from 'lucide-react';
+
+const resume = `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/Pranav_Resume.pdf`;
+const tags = (items: string[]) => (
+  <ul className="tags" aria-label="Technologies">
+    {items.map((item) => (
+      <li key={item}>{item}</li>
+    ))}
+  </ul>
+);
+
+export default function Home() {
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <header className="site-header wrap">
+        <a className="brand" href="#home" aria-label="Pranav Kumsi, home">
+          <span className="monogram">
+            pk<span>.</span>
+          </span>
+          <span className="brand-caption">
+            PRANAV KUMSI
+            <br />
+            <span>COMPUTER ENGINEER</span>
+          </span>
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <a href={resume} className="nav-resume" download>
+            Resume <Download size={15} aria-hidden="true" />
+          </a>
+        </nav>
+      </header>
+      <main id="main">
+        <section className="hero wrap" id="home" aria-labelledby="hero-title">
+          <div className="hero-content">
+            <p className="eyebrow">
+              <span className="status-dot" /> EMBEDDED SYSTEMS · GPU COMPUTING ·
+              EDGE AI
+            </p>
+            <h1 id="hero-title">
+              Close to the
+              <br />
+              hardware.
+              <br />
+              <span>
+                Built for the
+                <br className="mobile-break" /> real world.
+              </span>
+            </h1>
+            <p className="hero-intro">
+              I’m Pranav, a computer engineering graduate student at UT Dallas.
+              I build firmware, explore GPU architectures, and bring
+              intelligence to the edge.
+            </p>
+            <div className="hero-actions">
+              <a href="#work" className="button button-lime">
+                Explore my work <ArrowDownRight size={19} aria-hidden="true" />
+              </a>
+              <a
+                href="https://github.com/pranav4edu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                GitHub <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            </div>
+            <p className="location">
+              <MapPin size={14} aria-hidden="true" /> Dallas, Texas{' '}
+              <span>·</span> Open to relocation
+            </p>
+          </div>
+          <aside className="focus-panel" aria-label="Current research focus">
+            <div className="panel-top">
+              <span className="eyebrow">CURRENT FOCUS</span>
+              <span className="panel-index">01 / RESEARCH</span>
+            </div>
+            <div
+              className="stack-diagram"
+              aria-label="Research stack: OpenCL host APIs, compiler and runtime integration, FP8 and LNS compute, Vortex RISC-V GPGPU"
+            >
+              <div className="stack-line">
+                <span>01</span>
+                <strong>OpenCL host APIs</strong>
+                <span className="stack-note">SOFTWARE</span>
+              </div>
+              <div className="connector">
+                <span />
+              </div>
+              <div className="stack-line">
+                <span>02</span>
+                <strong>Compiler + runtime</strong>
+                <Layers size={19} aria-hidden="true" />
+              </div>
+              <div className="connector">
+                <span />
+              </div>
+              <div className="compute-block">
+                <div className="compute-label">
+                  <span>COMPUTE ARCHITECTURE</span>
+                  <Cpu size={21} aria-hidden="true" />
+                </div>
+                <div className="compute-title">
+                  FP8 <span>×</span> LNS
+                </div>
+                <div className="compute-foot">
+                  Reduced precision. New possibilities.
+                </div>
+              </div>
+              <div className="connector">
+                <span />
+              </div>
+              <div className="stack-line stack-bottom">
+                <span>03</span>
+                <strong>Vortex RISC-V GPGPU</strong>
+              </div>
+            </div>
+            <div className="focus-caption">
+              <span className="status-dot" />
+              <span>Exploring efficient compute for ML workloads</span>
+            </div>
+            <a className="focus-link" href="#vortex">
+              Inside the research <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          </aside>
+          <div className="hero-bottom">
+            <span className="eyebrow">FROM BITS TO SYSTEMS</span>
+            <a href="#work" aria-label="Scroll to selected work">
+              <ArrowDown size={19} aria-hidden="true" />
+            </a>
+            <span className="eyebrow">SELECTED WORK / 2024—2026</span>
+          </div>
+        </section>
+        <section
+          className="work-section"
+          id="work"
+          aria-labelledby="work-title"
+        >
+          <div className="wrap">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow section-kicker">01 / SELECTED WORK</p>
+                <h2 id="work-title">
+                  Engineering, in practice<span>.</span>
+                </h2>
+              </div>
+              <p>
+                From experimental architectures
+                <br />
+                to systems that sense and respond.
+              </p>
+            </div>
+            <article className="project featured-project" id="vortex">
+              <div className="project-body">
+                <div className="project-meta">
+                  <span>GPU ARCHITECTURE</span>
+                  <span className="research-status">
+                    <span className="status-dot" /> IN PROGRESS
+                  </span>
+                </div>
+                <h3>
+                  Rethinking compute
+                  <br />
+                  with FP8 &amp; LNS.
+                </h3>
+                <p>
+                  Exploring reduced-precision computing on the Vortex RISC-V
+                  GPGPU, with a hybrid FP8 floating-point and logarithmic number
+                  system architecture for machine-learning workloads.
+                </p>
+                {tags(['RISC-V', 'OpenCL', 'FP8', 'LNS'])}
+                <div className="project-detail">
+                  <h4>What I’m building</h4>
+                  <p>
+                    Compiler and runtime integration, an OpenCL-to-kernel
+                    execution path, and FP8/LNS kernels. Ongoing evaluation
+                    compares accuracy, latency, and compute cost with Vortex’s
+                    conventional floating-point path.
+                  </p>
+                </div>
+                <p className="project-date">
+                  RESEARCH PROJECT <span>JUN 2026 — PRESENT</span>
+                </p>
+              </div>
+              <div className="research-visual">
+                <div className="visual-caption">
+                  <span>ARCHITECTURE EXPLORATION</span>
+                  <Cpu size={19} aria-hidden="true" />
+                </div>
+                <div className="architecture">
+                  <div className="architecture-input">VORTEX RISC-V GPGPU</div>
+                  <div className="branch-stem" />
+                  <div className="architecture-paths">
+                    <div>
+                      <span className="path-index">PATH A</span>
+                      <strong>FP8</strong>
+                      <span>Floating-point unit</span>
+                    </div>
+                    <div>
+                      <span className="path-index">PATH B</span>
+                      <strong>LNS</strong>
+                      <span>Logarithmic arithmetic</span>
+                    </div>
+                  </div>
+                  <div className="branch-stem" />
+                  <div className="architecture-output">
+                    KERNELS + ACCUMULATION
+                  </div>
+                </div>
+                <div className="visual-foot">
+                  <span>ACCURACY</span>
+                  <span>LATENCY</span>
+                  <span>COMPUTE COST</span>
+                </div>
+                <p className="visual-note">
+                  Conceptual research overview · evaluation ongoing
+                </p>
+              </div>
+            </article>
+            <div className="project-grid">
+              <article className="project compact-project">
+                <div className="project-visual edge-visual">
+                  <div className="visual-caption">
+                    <span>REAL-TIME EDGE INTELLIGENCE</span>
+                    <Radio size={20} aria-hidden="true" />
+                  </div>
+                  <div className="edge-pipeline">
+                    <div>
+                      <span className="pipeline-number">01 / SENSE</span>
+                      <strong>Pose + pulse</strong>
+                      <span>Raspberry Pi 5 · ESP32-C3</span>
+                    </div>
+                    <ArrowRight size={24} aria-hidden="true" />
+                    <div>
+                      <span className="pipeline-number">02 / RESPOND</span>
+                      <strong>
+                        &lt;5<span>s</span>
+                      </strong>
+                      <span>End-to-end alerts in testing</span>
+                    </div>
+                  </div>
+                  <div className="visual-foot">
+                    <span>YOLOv8-POSE</span>
+                    <span>MAX30102</span>
+                    <span>MQTT</span>
+                  </div>
+                </div>
+                <div className="project-body">
+                  <div className="project-meta">
+                    <span>EMBEDDED AI / IOT</span>
+                    <span>FEB — MAY 2026</span>
+                  </div>
+                  <h3>
+                    Fall detection.
+                    <br />
+                    Caregiver connection.
+                  </h3>
+                  <p>
+                    A dual-subsystem safety project combining pose-based fall
+                    detection and heart-rate monitoring with timestamped
+                    caregiver alerts.
+                  </p>
+                  {tags(['Python', 'C++', 'INT8', 'MQTT'])}
+                  <div className="project-detail">
+                    <h4>From sensor to alert</h4>
+                    <p>
+                      Deployed INT8-quantized YOLOv8-Pose on Raspberry Pi 5,
+                      built kinematic fall-detection logic, and programmed an
+                      ESP32-C3 to read a MAX30102 sensor. MQTT and SMTP connect
+                      detected events to caregiver notifications.
+                    </p>
+                  </div>
+                </div>
+              </article>
+              <article className="project compact-project">
+                <div className="project-visual matrix-visual">
+                  <div className="visual-caption">
+                    <span>PARALLEL COMPUTE</span>
+                    <Layers size={20} aria-hidden="true" />
+                  </div>
+                  <div className="matrix-content">
+                    <div className="matrix-tiles" aria-hidden="true">
+                      {Array.from({ length: 64 }, (_, i) => (
+                        <i
+                          key={i}
+                          className={i % 9 === 0 || i % 7 === 0 ? 'lit' : ''}
+                        />
+                      ))}
+                    </div>
+                    <div className="matrix-stat">
+                      <strong>
+                        2.66<span>×</span>
+                      </strong>
+                      <p>speedup with 8 CPU threads</p>
+                      <span>vs. single-threaded implementation</span>
+                    </div>
+                  </div>
+                  <div className="visual-foot">
+                    <span>OPENMP</span>
+                    <span>SIMD</span>
+                    <span>AVX-512 / BF16</span>
+                  </div>
+                </div>
+                <div className="project-body">
+                  <div className="project-meta">
+                    <span>SYSTEMS / PERFORMANCE</span>
+                    <span>SEP — DEC 2025</span>
+                  </div>
+                  <h3>
+                    Making every
+                    <br />
+                    CPU thread count.
+                  </h3>
+                  <p>
+                    Optimized matrix-compute kernels that combine thread-level
+                    parallelism and vector instructions to improve computation
+                    throughput.
+                  </p>
+                  {tags(['C / C++', 'OpenMP', 'SIMD', 'AVX-512'])}
+                  <div className="project-detail">
+                    <h4>Under the hood</h4>
+                    <p>
+                      Parallelized workloads with OpenMP and vectorized
+                      inner-product operations with AVX-512/BF16 instructions.
+                      The multithreaded implementation achieved a measured 2.66×
+                      speedup using 8 CPU threads.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div className="work-footer">
+              <span>More of my code lives on GitHub.</span>
+              <a
+                className="text-link"
+                href="https://github.com/pranav4edu"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Explore GitHub <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+        <section
+          className="experience-section wrap"
+          id="experience"
+          aria-labelledby="experience-title"
+        >
+          <div className="section-heading">
+            <div>
+              <p className="eyebrow section-kicker">02 / EXPERIENCE</p>
+              <h2 id="experience-title">
+                Beyond the lab<span>.</span>
+              </h2>
+            </div>
+            <p>
+              Firmware, sensors, and the details
+              <br />
+              that make a system work.
+            </p>
+          </div>
+          <article className="experience-row">
+            <div className="experience-date">
+              <span>SEP 2024 — JUN 2025</span>
+              <p>Dubai, UAE</p>
+            </div>
+            <div className="experience-body">
+              <h3>Embedded Firmware &amp; Lighting Controls</h3>
+              <p className="company">
+                Advanced Lighting Technology <span>· Venture</span>
+              </p>
+              <p>
+                Developed MCU and control-box firmware for architectural façade
+                lighting, using DALI and DMX to centrally manage brightness
+                across up to 1,000 lights. Integrated PIR motion sensing for
+                occupancy-based activation.
+              </p>
+              {tags(['MCU firmware', 'DALI', 'DMX', 'PIR sensing'])}
+            </div>
+            <div className="experience-result">
+              <strong>1,000</strong>
+              <span>lights centrally controlled</span>
+            </div>
+          </article>
+          <article className="experience-row">
+            <div className="experience-date">
+              <span>APR — SEP 2024</span>
+              <p>Bengaluru, India</p>
+            </div>
+            <div className="experience-body">
+              <h3>IoT Embedded Intern</h3>
+              <p className="company">Posspole</p>
+              <p>
+                Integrated IMU, GPS, and LiDAR sensing pipelines for autonomous
+                navigation. Diagnosed I2C and UART integration defects and
+                helped reduce end-to-end perception latency by 10%.
+              </p>
+              {tags(['MPU6050', 'I2C / UART', 'GPS / NMEA', 'LiDAR'])}
+              <p className="award">
+                <span>↗</span> Intern of the Month · August 2024
+              </p>
+            </div>
+            <div className="experience-result">
+              <strong>
+                10<span>%</span>
+              </strong>
+              <span>lower perception latency</span>
+            </div>
+          </article>
+        </section>
+        <section
+          className="about-section"
+          id="about"
+          aria-labelledby="about-title"
+        >
+          <div className="wrap about-grid">
+            <div className="about-intro">
+              <p className="eyebrow section-kicker">03 / BACKGROUND</p>
+              <h2 id="about-title">
+                Hardware roots.
+                <br />
+                Systems mindset<span>.</span>
+              </h2>
+              <p>
+                My path runs from electronics and communication engineering in
+                Bengaluru to computer engineering at UT Dallas. Along the way,
+                I’ve worked on lighting controls, autonomous sensing, edge AI,
+                and GPU computing.
+              </p>
+              <p>
+                I’m interested in the boundary between hardware and software:
+                how a kernel runs, how a sensor responds, and how the whole
+                system performs.
+              </p>
+              <a href={resume} className="text-link" download>
+                Download my resume <Download size={17} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="education">
+              <h3 className="eyebrow">EDUCATION</h3>
+              <article>
+                <div className="education-top">
+                  <span>2025 — 2027</span>
+                  <span className="gpa">3.8 GPA</span>
+                </div>
+                <h4>M.S. Computer Engineering</h4>
+                <p>The University of Texas at Dallas</p>
+                <p className="education-note">Expected June 2027</p>
+                <p className="coursework">
+                  Data Structures &amp; Algorithms · Embedded Systems · Wireless
+                  Sensor Systems
+                </p>
+              </article>
+              <article>
+                <div className="education-top">
+                  <span>2020 — 2024</span>
+                  <span className="gpa">3.3 GPA</span>
+                </div>
+                <h4>B.E. Electronics &amp; Communication</h4>
+                <p>BMS College of Engineering</p>
+                <p className="education-note">Bengaluru, India</p>
+              </article>
+            </div>
+          </div>
+          <div className="wrap skills">
+            <h3 className="eyebrow">MY TECHNICAL TOOLKIT</h3>
+            <div className="skills-grid">
+              <div>
+                <h4>Languages &amp; systems</h4>
+                <p>
+                  C · C++ · Python · Bash
+                  <br />
+                  Linux · Multithreading · Interrupts
+                  <br />
+                  Low-level I/O · Async design
+                </p>
+              </div>
+              <div>
+                <h4>GPU &amp; performance</h4>
+                <p>
+                  OpenCL · Vulkan · OpenMP
+                  <br />
+                  SIMD · AVX-512/BF16
+                  <br />
+                  RISC-V GPGPU · FP8/LNS
+                </p>
+              </div>
+              <div>
+                <h4>Embedded platforms</h4>
+                <p>
+                  STM32 · ESP32 · Raspberry Pi 5<br />
+                  ARM Cortex-A72 · Xilinx Zynq
+                  <br />
+                  TI CC1352P · MSP432
+                </p>
+              </div>
+              <div>
+                <h4>Protocols &amp; tools</h4>
+                <p>
+                  SPI · I2C · UART · TCP/IP · UDP
+                  <br />
+                  IPv6 · MQTT · DALI · DMX
+                  <br />
+                  Git · GDB · Jira · Confluence
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section
+          className="contact-section wrap"
+          id="contact"
+          aria-labelledby="contact-title"
+        >
+          <div>
+            <p className="eyebrow section-kicker">04 / GET IN TOUCH</p>
+            <h2 id="contact-title">
+              Let’s build
+              <br />
+              something that works<span>.</span>
+            </h2>
+            <p>
+              Embedded systems, GPU computing, or an interesting engineering
+              problem.
+              <br />
+              I’d be glad to connect.
+            </p>
+          </div>
+          <a
+            className="contact-arrow"
+            href="mailto:dal652221@utdallas.edu"
+            aria-label="Email Pranav Kumsi"
+          >
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+          <div className="contact-links">
+            <a href="mailto:dal652221@utdallas.edu">
+              <Mail size={18} aria-hidden="true" />
+              dal652221@utdallas.edu
+            </a>
+            <a
+              href="https://www.linkedin.com/in/kspranav"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Linkedin size={18} aria-hidden="true" />
+              LinkedIn <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a
+              href="https://github.com/pranav4edu"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github size={18} aria-hidden="true" />
+              GitHub <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+      </main>
+      <footer className="site-footer wrap">
+        <a className="monogram" href="#home" aria-label="Back to top">
+          pk<span>.</span>
+        </a>
+        <span>© {new Date().getFullYear()} Pranav Kumsi</span>
+        <a href="#home">
+          Back to top <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </footer>
+    </>
+  );
+}
