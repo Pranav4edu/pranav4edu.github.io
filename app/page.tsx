@@ -481,6 +481,24 @@ export default function Home() {
               </article>
             </div>
           </div>
+          <aside
+            className="wrap personal-note"
+            aria-labelledby="personal-title"
+          >
+            <h3 id="personal-title" className="eyebrow">
+              OFF THE CLOCK
+            </h3>
+            <div>
+              <p>
+                I’m a singer, a shy dancer (confidence still buffering), and a
+                former state-level table tennis player.
+              </p>
+              <p>
+                I also support Tottenham Hotspur. It’s less a hobby and more an
+                unpaid, lifelong internship in emotional resilience.
+              </p>
+            </div>
+          </aside>
           <div className="wrap skills">
             <h3 className="eyebrow">MY TECHNICAL TOOLKIT</h3>
             <div className="skills-grid">
