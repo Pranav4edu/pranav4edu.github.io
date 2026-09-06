@@ -27,10 +27,10 @@ The publishable website is in `dist/client`. Only that folder is uploaded by the
 
 ## Publish as pranav4edu
 
-The local site is complete. GitHub publication requires authentication as **pranav4edu**. No remote repository has been created or modified yet.
+Repository: [Pranav4edu/pranav4edu.github.io](https://github.com/Pranav4edu/pranav4edu.github.io). The deployment workflow publishes updates to [pranav4edu.github.io](https://pranav4edu.github.io/).
 
-1. Sign in to GitHub as `pranav4edu` and create a public repository named `pranav4edu.github.io` for the account's main portfolio address. Start it empty.
-2. Push this folder's source to that repository's `main` branch. Keep `node_modules` and `dist` excluded; `.gitignore` is already configured.
+1. Sign in to GitHub as `pranav4edu` and open the portfolio repository.
+2. Push source changes to the repository's `main` branch. Keep `node_modules` and `dist` excluded; `.gitignore` is already configured.
 3. In the repository, open **Settings → Pages** and select **GitHub Actions** as the build source.
 4. Run **Deploy portfolio to GitHub Pages** from the Actions tab, or push another commit to `main`.
 5. The successful deployment will report the published URL. For the suggested account repository, it will be `https://pranav4edu.github.io/`.
