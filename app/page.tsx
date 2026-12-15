@@ -67,8 +67,9 @@ export default function Home() {
             </h1>
             <p className="hero-intro">
               I’m Pranav, a computer engineering graduate student at UT Dallas.
-              I build firmware, explore GPU architectures, and bring
-              intelligence to the edge.
+              I write bare-metal C, bring up custom boards, and build sensor
+              systems. My research explores low-precision arithmetic for
+              RISC-V GPUs.
             </p>
             <div className="hero-actions">
               <a href="#work" className="button button-lime">
@@ -95,11 +96,11 @@ export default function Home() {
             </div>
             <div
               className="stack-diagram"
-              aria-label="Research stack: OpenCL host APIs, compiler and runtime integration, FP8 and LNS compute, Vortex RISC-V GPGPU"
+              aria-label="Research workflow: C++ and Python models, reference validation, FP8 and LNS arithmetic, Vortex RISC-V architecture study"
             >
               <div className="stack-line">
                 <span>01</span>
-                <strong>OpenCL host APIs</strong>
+                <strong>C++ and Python models</strong>
                 <span className="stack-note">SOFTWARE</span>
               </div>
               <div className="connector">
@@ -107,7 +108,7 @@ export default function Home() {
               </div>
               <div className="stack-line">
                 <span>02</span>
-                <strong>Compiler + runtime</strong>
+                <strong>Reference validation</strong>
                 <Layers size={19} aria-hidden="true" />
               </div>
               <div className="connector">
@@ -115,14 +116,14 @@ export default function Home() {
               </div>
               <div className="compute-block">
                 <div className="compute-label">
-                  <span>COMPUTE ARCHITECTURE</span>
+                  <span>SOFTWARE ARITHMETIC</span>
                   <Cpu size={21} aria-hidden="true" />
                 </div>
                 <div className="compute-title">
                   FP8 <span>×</span> LNS
                 </div>
                 <div className="compute-foot">
-                  Reduced precision. New possibilities.
+                  Model. Compare. Verify.
                 </div>
               </div>
               <div className="connector">
@@ -130,7 +131,7 @@ export default function Home() {
               </div>
               <div className="stack-line stack-bottom">
                 <span>03</span>
-                <strong>Vortex RISC-V GPGPU</strong>
+                <strong>Vortex RISC-V study</strong>
               </div>
             </div>
             <div className="focus-caption">
@@ -163,7 +164,7 @@ export default function Home() {
                 </h2>
               </div>
               <p>
-                From experimental architectures
+                From experimental architectures{' '}
                 <br />
                 to systems that sense and respond.
               </p>
@@ -182,23 +183,28 @@ export default function Home() {
                   with FP8 &amp; LNS.
                 </h3>
                 <p>
-                  Exploring reduced-precision computing on the Vortex RISC-V
-                  GPGPU, with a hybrid FP8 floating-point and logarithmic number
-                  system architecture for machine-learning workloads.
+                  Studying low-precision arithmetic for the Vortex RISC-V
+                  GPGPU through C++ FP8 and Python LNS8 software models.
                 </p>
-                {tags(['RISC-V', 'OpenCL', 'FP8', 'LNS'])}
+                {tags(['C++', 'Python', 'RISC-V', 'FP8', 'LNS8'])}
                 <div className="project-detail">
-                  <h4>What I’m building</h4>
+                  <h4>Models and validation</h4>
                   <p>
-                    My focus is the software side: compiler and runtime
-                    integration, an OpenCL-to-kernel execution path, numerical
-                    conversion routines, and FP8/LNS kernels. Ongoing evaluation
-                    compares accuracy, latency, and compute cost with Vortex’s
-                    conventional floating-point path.
+                    Built a C++ FP8 E4M3FN model for encoding, decoding,
+                    quantization, addition, and multiplication. An accumulation
+                    test harness compares FP32 accumulation, periodic FP8
+                    requantization, and partial-sum flushing.
+                  </p>
+                  <p>
+                    Validated Python/NumPy LNS8 arithmetic through 393,216
+                    comparisons against an independent high-precision reference.
+                    Added underflow and range diagnostics, then reproduced
+                    inference outputs across RHEL and macOS using frozen models
+                    and checksum validation.
                   </p>
                 </div>
                 <p className="project-date">
-                  RESEARCH PROJECT <span>JUN 2026 — PRESENT</span>
+                  INDEPENDENT STUDY <span>SEP 2026 — PRESENT</span>
                 </p>
               </div>
               <div className="research-visual">
@@ -213,26 +219,26 @@ export default function Home() {
                     <div>
                       <span className="path-index">PATH A</span>
                       <strong>FP8</strong>
-                      <span>Floating-point unit</span>
+                      <span>Software model</span>
                     </div>
                     <div>
                       <span className="path-index">PATH B</span>
                       <strong>LNS</strong>
-                      <span>Logarithmic arithmetic</span>
+                      <span>Python arithmetic</span>
                     </div>
                   </div>
                   <div className="branch-stem" />
                   <div className="architecture-output">
-                    KERNELS + ACCUMULATION
+                    MODELS + VALIDATION
                   </div>
                 </div>
                 <div className="visual-foot">
                   <span>ACCURACY</span>
-                  <span>LATENCY</span>
-                  <span>COMPUTE COST</span>
+                  <span>RANGE</span>
+                  <span>REPRODUCIBILITY</span>
                 </div>
                 <p className="visual-note">
-                  Conceptual research overview · evaluation ongoing
+                  Software study · architecture exploration ongoing
                 </p>
               </div>
             </article>
@@ -251,11 +257,11 @@ export default function Home() {
                     </div>
                     <ArrowRight size={24} aria-hidden="true" />
                     <div>
-                      <span className="pipeline-number">02 / RESPOND</span>
+                      <span className="pipeline-number">02 / HARDWARE</span>
                       <strong>
-                        &lt;5<span>s</span>
+                        40<span>mm</span>
                       </strong>
-                      <span>End-to-end alerts in testing</span>
+                      <span>Approximate wearable PCB diameter</span>
                     </div>
                   </div>
                   <div className="visual-foot">
@@ -279,7 +285,7 @@ export default function Home() {
                     detection and heart-rate monitoring with timestamped
                     caregiver alerts.
                   </p>
-                  {tags(['Python', 'C++', 'INT8', 'MQTT', 'KiCad'])}
+                  {tags(['ESP32-C3', 'C++', 'Python', 'I2C', 'MQTT', 'KiCad'])}
                   <div className="project-detail">
                     <h4>From sensor to alert</h4>
                     <p>
@@ -290,9 +296,11 @@ export default function Home() {
                     </p>
                     <p>
                       Designed an approximately 40 mm circular wearable PCB in
-                      KiCad, integrating the ESP32-C3, MAX30102, power
-                      regulation, battery interface, and I2C routing. The layout
-                      accounts for the wireless antenna keepout area.
+                      KiCad, integrating the ESP32-C3, MAX30102, 3.3 V
+                      regulation, battery interface, I2C routing, and RF antenna
+                      keepout. My work covered component selection, schematic
+                      capture, layout, assembly, soldering, and first-power-on
+                      testing.
                     </p>
                   </div>
                 </div>
@@ -360,18 +368,73 @@ export default function Home() {
               </article>
             </div>
             <section
+              className="bench-section"
+              id="board-bring-up"
+              aria-labelledby="bench-title"
+            >
+              <div className="additional-heading">
+                <p className="eyebrow">PCB BRING-UP</p>
+                <h3 id="bench-title">On the bench.</h3>
+                <p>
+                  Two faults I investigated while bringing up the wearable board.
+                </p>
+              </div>
+              <div className="bench-grid">
+                <article>
+                  <p className="eyebrow">PROTOCOL DIAGNOSIS</p>
+                  <h4>I2C address conflict</h4>
+                  <p>
+                    Inspected the bus with a logic analyzer, then used an I2C
+                    scanner to identify two peripherals sharing the same slave
+                    address.
+                  </p>
+                </article>
+                <article>
+                  <p className="eyebrow">ASSEMBLY REPAIR</p>
+                  <h4>Shorted GPIO pins</h4>
+                  <p>
+                    Located an unintended solder bridge between two GPIO pins
+                    during board bring-up and removed the bridge.
+                  </p>
+                </article>
+              </div>
+            </section>
+            <section
               className="additional-work"
               aria-labelledby="additional-work-title"
             >
               <div className="additional-heading">
                 <p className="eyebrow">MORE TECHNICAL PROJECTS</p>
                 <h3 id="additional-work-title">
-                  From processor logic to speech signals.
+                  From flight hardware to speech signals.
                 </h3>
               </div>
-              <article className="project-row" id="arm-processor">
+              <article className="project-row" id="drone">
                 <span className="project-number" aria-hidden="true">
                   04
+                </span>
+                <div className="project-row-body">
+                  <p className="project-meta">EMBEDDED SYSTEMS · JAN — MAY 2026</p>
+                  <h4>Drone hardware and firmware integration</h4>
+                  <p>
+                    Co-developed an ESP32-based drone with a SpeedyBee F4 Mini
+                    flight controller, assembling hardware and implementing
+                    flight firmware to achieve stable flight. Designed the
+                    system architecture and a custom 3D-printed airframe.
+                  </p>
+                  {tags(['ESP32', 'SpeedyBee F4 Mini', 'Firmware', '3D printing'])}
+                </div>
+                <div className="project-evidence">
+                  <span className="eyebrow">TEAM RESEARCH</span>
+                  <p>
+                    Built a web application for throttle adjustment as part of
+                    the integrated system.
+                  </p>
+                </div>
+              </article>
+              <article className="project-row" id="arm-processor">
+                <span className="project-number" aria-hidden="true">
+                  05
                 </span>
                 <div className="project-row-body">
                   <p className="project-meta">PROCESSOR DESIGN · SPRING 2026</p>
@@ -400,7 +463,7 @@ export default function Home() {
               </article>
               <article className="project-row" id="biometric-evm">
                 <span className="project-number" aria-hidden="true">
-                  05
+                  06
                 </span>
                 <div className="project-row-body">
                   <p className="project-meta">FPGA SYSTEMS · 2024</p>
@@ -429,7 +492,7 @@ export default function Home() {
               </article>
               <article className="project-row" id="voice-activity">
                 <span className="project-number" aria-hidden="true">
-                  06
+                  07
                 </span>
                 <div className="project-row-body">
                   <p className="project-meta">
@@ -532,7 +595,7 @@ export default function Home() {
               </h2>
             </div>
             <p>
-              Firmware, sensors, and the details
+              Firmware, sensors, and the details{' '}
               <br />
               that make a system work.
             </p>
@@ -548,16 +611,16 @@ export default function Home() {
                 Advanced Lighting Technology <span>· Venture</span>
               </p>
               <p>
-                Developed MCU and control-box firmware for architectural façade
-                lighting, using DALI and DMX to centrally manage brightness
-                across up to 1,000 lights. Integrated PIR motion sensing for
-                occupancy-based activation.
+                Developed MCU firmware for DALI/DMX architectural façade
+                lighting controls and prototyped STM32 firmware in bare-metal C.
+                Integrated RE200B PIR sensors for occupancy-triggered lighting
+                activation.
               </p>
-              {tags(['MCU firmware', 'DALI', 'DMX', 'PIR sensing'])}
+              {tags(['Bare-metal C', 'STM32', 'DALI', 'DMX', 'PIR sensing'])}
             </div>
             <div className="experience-result">
-              <strong>1,000</strong>
-              <span>lights centrally controlled</span>
+              <strong>STM32</strong>
+              <span>bare-metal C prototyping</span>
             </div>
           </article>
           <article className="experience-row">
@@ -570,8 +633,10 @@ export default function Home() {
               <p className="company">Posspole</p>
               <p>
                 Integrated IMU, GPS, and LiDAR sensing pipelines for autonomous
-                navigation. Diagnosed I2C and UART integration defects and
-                helped reduce end-to-end perception latency by 10%.
+                navigation, reducing end-to-end perception latency by
+                approximately 20%. Diagnosed I2C and UART integration defects
+                using an oscilloscope and digital multimeter, restoring reliable
+                real-time sensor data flow.
               </p>
               {tags(['MPU6050', 'I2C / UART', 'GPS / NMEA', 'LiDAR'])}
               <p className="award">
@@ -580,7 +645,7 @@ export default function Home() {
             </div>
             <div className="experience-result">
               <strong>
-                10<span>%</span>
+                ~20<span>%</span>
               </strong>
               <span>lower perception latency</span>
             </div>
@@ -607,8 +672,8 @@ export default function Home() {
               </p>
               <p>
                 I’m interested in the boundary between hardware and software:
-                how a kernel runs, how a sensor responds, and how the whole
-                system performs.
+                from schematic design and first-power-on testing to protocol
+                traces, firmware behavior, and system performance.
               </p>
               <a href={resume} className="text-link" download>
                 Download my resume <Download size={17} aria-hidden="true" />
@@ -623,7 +688,7 @@ export default function Home() {
                 </div>
                 <h4>M.S. Computer Engineering</h4>
                 <p>The University of Texas at Dallas</p>
-                <p className="education-note">Expected June 2027</p>
+                <p className="education-note">Expected May 2027</p>
                 <p className="coursework">
                   Data Structures &amp; Algorithms · Embedded Systems · Wireless
                   Sensor Systems
@@ -664,13 +729,13 @@ export default function Home() {
               <div>
                 <h4>Languages &amp; systems</h4>
                 <p>
-                  C · C++ · Python · Bash
+                  C (bare-metal) · C++ · Python · Bash
                   <br />
                   SystemVerilog · Verilog
                   <br />
-                  Linux · Multithreading · Interrupts
+                  Linux · Git · GCC · GDB
                   <br />
-                  Low-level I/O · Async design
+                  GitHub Actions
                 </p>
               </div>
               <div>
@@ -684,24 +749,26 @@ export default function Home() {
                 </p>
               </div>
               <div>
-                <h4>Embedded platforms</h4>
+                <h4>Hardware &amp; bring-up</h4>
                 <p>
-                  STM32 · ESP32 · Raspberry Pi 5<br />
-                  ARM Cortex-A72 · Xilinx Zynq
+                  STM32 · ESP32-C3 · Raspberry Pi 5<br />
+                  KiCad · Schematics · PCB layout
                   <br />
-                  PYNQ-Z2 · Vivado · KiCad
+                  Assembly · Soldering · Bring-up
                   <br />
-                  TI CC1352P · MSP432
+                  PYNQ-Z2 · Vivado
                 </p>
               </div>
               <div>
-                <h4>Protocols &amp; tools</h4>
+                <h4>Interfaces &amp; bench tools</h4>
                 <p>
-                  SPI · I2C · UART · TCP/IP · UDP
+                  SPI · I2C · UART · DALI · DMX
                   <br />
-                  IPv6 · MQTT · DALI · DMX
+                  MQTT · TCP/IP · UDP
                   <br />
-                  Git · GDB · Jira · Confluence
+                  Oscilloscope · Logic analyzer
+                  <br />
+                  Digital multimeter · I2C scanner
                 </p>
               </div>
             </div>

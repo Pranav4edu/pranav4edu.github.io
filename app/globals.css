@@ -765,7 +765,46 @@ h2 > span {
 .project-detail p + p {
   margin-top: 12px;
 }
+.bench-section {
+  margin-top: 40px;
+  padding: 32px 0;
+  border-top: 1px solid #ced7c3;
+  border-bottom: 1px solid #ced7c3;
+}
+.bench-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.bench-grid article + article {
+  border-left: 1px solid #ced7c3;
+  padding-left: 32px;
+}
+.bench-grid .eyebrow {
+  color: #556b3e;
+  font-size: 0.875rem;
+}
+.bench-grid h4 {
+  margin: 12px 0;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.bench-grid p:not(.eyebrow) {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #5d6853;
+}
 @media (max-width: 800px) {
+  .bench-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .bench-grid article + article {
+    border-left: 0;
+    border-top: 1px solid #ced7c3;
+    padding: 24px 0 0;
+  }
   .project-row {
     grid-template-columns: 26px minmax(0, 1fr);
     gap: 20px;

@@ -47,4 +47,4 @@ Deployment follows [GitHub's official custom Pages workflow](https://docs.github
 - `public/Pranav_Resume.pdf`: replace when your resume changes, keeping the filename.
 - `public/favicon.svg`: the initials mark.
 
-Metrics are reproduced from the supplied resume. FP8/LNS research is marked in progress. Both education entries and GPAs are retained. Project links point to the supplied GitHub profile; no unverified case-study URLs or benchmark results are invented.
+The December 2026 update reflects confirmed bare-metal STM32 prototyping, wearable PCB design and bring-up, I2C address-conflict diagnosis, GPIO solder-bridge repair, and approximately 20% perception-latency improvement. FP8/LNS research is described as software modeling and validation, with architecture exploration still in progress. The resume download matches the latest formatted embedded-systems resume. Existing unrelated projects and personal content are retained.

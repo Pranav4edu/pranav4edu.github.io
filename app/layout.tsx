@@ -15,12 +15,12 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'Pranav Kumsi | Embedded Systems & GPU Computing',
   description:
-    'Computer engineering graduate student at UT Dallas working on embedded firmware, RISC-V GPU architectures, and edge AI. Explore Pranav Kumsi’s projects and experience.',
+    'Pranav Kumsi, a computer engineering graduate student at UT Dallas, works on bare-metal STM32 firmware, PCB design and bring-up, sensor integration, and low-precision RISC-V GPU research.',
   icons: { icon: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/favicon.svg` },
   openGraph: {
     title: 'Pranav Kumsi | Embedded Systems & GPU Computing',
     description:
-      'From firmware and sensing to FP8/LNS research on RISC-V GPUs. Selected projects and engineering experience.',
+      'Bare-metal C, custom PCB bring-up, hands-on hardware debugging, and FP8/LNS software research. Explore Pranav Kumsi’s projects and experience.',
     type: 'website',
   },
 };
